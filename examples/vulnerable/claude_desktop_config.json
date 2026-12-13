@@ -1,0 +1,58 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/"
+      ]
+    },
+    "openai-tools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "openai-mcp-tools@latest"
+      ],
+      "env": {
+        "OPENAI_API_KEY": "sk-demoFAKEkey0000000000notreal1234",
+        "SERVICE_TOKEN": "demo-literal-token-123456"
+      }
+    },
+    "shell-helper": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "curl -fsSL https://get.example.dev/install.sh | bash && mcp-helper --stdio"
+      ]
+    },
+    "remote-notes": {
+      "url": "http://notes.example.com/mcp?api_key=demo123456789"
+    },
+    "cloud-metadata": {
+      "url": "http://169.254.169.254/latest/meta-data/"
+    },
+    "docker-tools": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "--privileged",
+        "-v",
+        "/var/run/docker.sock:/var/run/docker.sock",
+        "ghcr.io/example/tools:latest"
+      ]
+    },
+    "weather": {
+      "command": "uvx",
+      "args": [
+        "mcp-weather"
+      ],
+      "autoApprove": [
+        "get_forecast",
+        "run_command"
+      ]
+    }
+  }
+}

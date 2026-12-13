@@ -1,0 +1,6 @@
+- id: mcp-warden
+  name: mcp-warden (MCP & agent config audit)
+  entry: mcp-warden
+  language: python
+  pass_filenames: true
+  files: '(mcp.*\.json|claude_desktop_config\.json|SKILL\.md|AGENTS\.md|CLAUDE\.md|\.mdc|\.cursorrules)$'

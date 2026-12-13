@@ -1,0 +1,48 @@
+name: "MCP Warden"
+description: "Audit MCP server configs, agent skills and tool schemas for tool poisoning, secrets and supply-chain risk"
+author: "Abzarino Security"
+branding:
+  icon: "shield"
+  color: "purple"
+inputs:
+  path:
+    description: "Files or directories to scan (space separated)"
+    default: "."
+  fail-on:
+    description: "Fail when a finding at or above this severity exists (info|low|medium|high|critical|none)"
+    default: "high"
+  sarif-file:
+    description: "Where to write the SARIF report"
+    default: "mcp-warden.sarif"
+  upload-sarif:
+    description: "Upload the SARIF report to GitHub Code Scanning (needs security-events: write)"
+    default: "true"
+outputs:
+  sarif-file:
+    description: "Path of the generated SARIF report"
+    value: ${{ inputs.sarif-file }}
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install mcp-warden
+      shell: bash
+      run: python -m pip install --quiet "${GITHUB_ACTION_PATH}"
+    - name: Scan
+      shell: bash
+      env:
+        MW_PATH: ${{ inputs.path }}
+        MW_FAIL_ON: ${{ inputs.fail-on }}
+        MW_SARIF: ${{ inputs.sarif-file }}
+      run: |
+        # shellcheck disable=SC2086
+        mcp-warden $MW_PATH --format sarif --output "$MW_SARIF" --fail-on none
+        mcp-warden $MW_PATH --fail-on "$MW_FAIL_ON"
+    - name: Upload SARIF
+      if: always() && inputs.upload-sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: mcp-warden

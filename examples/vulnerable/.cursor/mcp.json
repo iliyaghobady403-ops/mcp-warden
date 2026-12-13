@@ -1,0 +1,13 @@
+{
+  // Cursor project config (JSONC with comments + trailing commas is supported)
+  "mcpServers": {
+    "browser": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.41", "--no-sandbox"],
+    },
+    "home-files": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2025.8.21", "~"],
+    },
+  },
+}
