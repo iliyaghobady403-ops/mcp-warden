@@ -17,6 +17,9 @@
 
 <p align="center"><img src="assets/demo.svg" alt="mcp-warden scanning the bundled vulnerable examples" width="100%"></p>
 
+
+Created by [@qyyur](https://t.me/qyyur).
+
 ## Why
 
 The Model Context Protocol made it trivial to give an LLM new tools — and just as trivial to give an attacker a path into your machine:
@@ -178,3 +181,7 @@ mcp-warden is a defensive, read-only tool. See [SECURITY.md](SECURITY.md) to rep
 ## License
 
 [MIT](LICENSE) © Abzarino Security
+
+## Creator
+
+Created by [@qyyur](https://t.me/qyyur) · Telegram: https://t.me/qyyur
